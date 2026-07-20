@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0b1020;
+  color: #e8eaf3;
+  overflow-x: hidden;
+}
+
+/* Signature motif: constellation glass surface used across all sections */
+@layer components {
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/[0.08];
+  }
+
+  .glass-hover {
+    @apply transition-all duration-500 hover:bg-white/[0.07] hover:border-white/[0.14];
+  }
+
+  .section-padding {
+    @apply px-6 md:px-12 lg:px-24 py-24 md:py-32;
+  }
+
+  .eyebrow {
+    @apply font-accent text-xs md:text-sm tracking-[0.3em] uppercase text-ink-dim;
+  }
+
+  .heading-xl {
+    @apply font-display font-medium text-4xl md:text-6xl lg:text-7xl tracking-tight text-ink;
+  }
+
+  .heading-lg {
+    @apply font-display font-medium text-3xl md:text-5xl tracking-tight text-ink;
+  }
+
+  .body-text {
+    @apply font-body text-ink-dim leading-relaxed;
+  }
+
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-glow-blue to-glow-purple;
+  }
+}
+
+/* Custom thin scrollbar matching the aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0b1020;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4c8dff, #9b6bff);
+  border-radius: 8px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Visible keyboard focus, kept elegant instead of default browser outline */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #4c8dff;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
