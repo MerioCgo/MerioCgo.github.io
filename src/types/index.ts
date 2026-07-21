@@ -47,10 +47,26 @@ export interface Player {
   position: string;
   x: number; // percentage across field
   y: number; // percentage down field
+  number: number; // jersey number, shown on the premium player card
+  photo: string; // path to the player's photo, e.g. /players/alisson.jpg
+  club?: string;
 }
 
 export interface DreamItem {
   id: string;
   label: string;
   done: boolean;
+}
+
+export interface Story {
+  id: string;
+  title: string;
+  genre: "Komik" | "Cerpen" | "Dongeng";
+  cover: string;
+  synopsis: string;
+  readingTime: string;
+  /** "panels" renders full-width stacked images (Webtoon-style comic). "text" renders paragraphs. */
+  format: "panels" | "text";
+  /** For format "panels": image URLs, top to bottom. For format "text": paragraphs, in order. */
+  content: string[];
 }

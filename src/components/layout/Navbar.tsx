@@ -1,18 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "About", href: "#about" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "Memories", href: "#memories" },
-  { label: "Projects", href: "#projects" },
-  { label: "Journal", href: "#journal" },
-  { label: "Music", href: "#music" },
-  { label: "Football", href: "#football" },
-  { label: "Dreams", href: "#dreams" },
+  { label: "About", href: "/about" },
+  { label: "Projects", href: "/projects" },
+  { label: "Story", href: "/story" },
+  { label: "Photography", href: "/photography" },
+  { label: "Football", href: "/football" },
+  { label: "Dreams", href: "/dreams" },
+  { label: "Music", href: "/music" },
 ];
 
 export default function Navbar() {
@@ -26,11 +26,13 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Easter egg: clicking the logo 5 times reveals the Secret Room
-  const handleLogoClick = () => {
+  // Easter egg: clicking the logo 5 times reveals the Secret Room.
+  // A normal click (1-4) navigates home as usual via the Link below.
+  const handleLogoClick = (e: React.MouseEvent) => {
     const next = logoClicks + 1;
     setLogoClicks(next);
     if (next >= 5) {
+      e.preventDefault();
       window.location.href = "/secret";
     }
   };
@@ -50,23 +52,25 @@ export default function Navbar() {
             scrolled ? "glass shadow-glow" : "bg-transparent"
           }`}
         >
-          <button
+          <Link
+            href="/"
             onClick={handleLogoClick}
             className="font-display text-lg tracking-[0.2em] text-ink select-none"
-            aria-label="AKIRA'S HOUSE home"
+            aria-label="The Akira Archive home"
           >
             AKIRA<span className="text-glow-blue">.</span>
-          </button>
+          </Link>
 
           <nav className="hidden lg:flex items-center gap-8">
             {links.map((link) => (
-              <a
+              <Link
                 key={link.href}
                 href={link.href}
-                className="font-accent text-sm text-ink-dim hover:text-ink transition-colors duration-300"
+                className="group relative font-accent text-sm text-ink-dim hover:text-ink transition-colors duration-300"
               >
                 {link.label}
-              </a>
+                <span className="absolute left-0 -bottom-1 h-px w-0 bg-gradient-to-r from-glow-blue to-glow-purple group-hover:w-full transition-all duration-300" />
+              </Link>
             ))}
           </nav>
 
@@ -96,17 +100,20 @@ export default function Navbar() {
               <X size={26} />
             </button>
             {links.map((link, i) => (
-              <motion.a
+              <motion.div
                 key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                className="font-display text-3xl text-ink hover:text-glow-blue transition-colors"
               >
-                {link.label}
-              </motion.a>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  className="font-display text-3xl text-ink hover:text-glow-blue transition-colors"
+                >
+                  {link.label}
+                </Link>
+              </motion.div>
             ))}
           </motion.div>
         )}

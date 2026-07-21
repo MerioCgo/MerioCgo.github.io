@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
-import GlassCard from "@/components/ui/GlassCard";
 
 export default function About() {
   return (
@@ -13,19 +12,48 @@ export default function About() {
           title="Sedikit tentang orang di balik rumah ini"
         />
 
-        <GlassCard className="p-8 md:p-12 flex flex-col md:flex-row gap-10 items-center">
+        <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-center">
+          {/* Photo column */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="w-40 h-40 md:w-48 md:h-48 shrink-0 rounded-full bg-gradient-to-br from-glow-blue/30 to-glow-purple/30 border border-white/10 flex items-center justify-center overflow-hidden"
+            initial={{ opacity: 0, filter: "blur(16px)" }}
+            whileInView={{ opacity: 1, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-sm"
           >
-            {/* Tempat foto */}
-            <span className="font-display text-4xl text-ink-dim">A.</span>
+            {/* Ambient glow behind the frame, part of the archive's signature motif */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-glow-blue/20 to-glow-purple/20 blur-2xl"
+            />
+
+            <motion.div
+              animate={{ y: [0, -10, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+              className="relative glass rounded-[2rem] p-3"
+            >
+              <motion.div
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className="relative w-full aspect-[4/5] rounded-[1.5rem] overflow-hidden border border-white/10"
+              >
+                <img
+                  src="/images/about/akira-profile.jpg"
+                  alt="Akira"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-deep/30 via-transparent to-transparent" />
+              </motion.div>
+            </motion.div>
           </motion.div>
 
-          <div>
+          {/* Text column */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          >
             <p className="body-text text-lg leading-relaxed">
               Aku Merio Akira — seorang desainer (aminin aja), developer (aminin aja), dan orang yang suka
               mengoleksi hal-hal kecil yang punya cerita. Website ini bukan CV
@@ -37,8 +65,8 @@ export default function About() {
             <p className="body-text text-lg leading-relaxed mt-4">
               Jadi, selamat datang. Lihat-lihat aja dulu, siapa tahu betah.
             </p>
-          </div>
-        </GlassCard>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

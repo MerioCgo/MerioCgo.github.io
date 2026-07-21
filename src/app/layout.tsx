@@ -3,6 +3,9 @@ import { Space_Grotesk, Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import CursorGlow from "@/components/layout/CursorGlow";
 import Navbar from "@/components/layout/Navbar";
+import IntroScreen from "@/components/layout/IntroScreen";
+import MusicToggle from "@/components/layout/MusicToggle";
+import { MusicProvider } from "@/context/MusicContext";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -23,9 +26,9 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "AKIRA'S HOUSE",
+  title: "The Akira Archive",
   description:
-    "A digital home — memories, artworks, thoughts, projects, dreams, and music, all in one place.",
+    "A collection of memories, stories, dreams, and creations — a digital archive of everything I've made.",
 };
 
 export default function RootLayout({
@@ -36,9 +39,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} ${poppins.variable}`}>
       <body className="font-body bg-navy antialiased">
-        <CursorGlow />
-        <Navbar />
-        {children}
+        <MusicProvider>
+          <IntroScreen />
+          <CursorGlow />
+          <Navbar />
+          {children}
+          <MusicToggle />
+        </MusicProvider>
       </body>
     </html>
   );
